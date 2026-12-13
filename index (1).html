@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Site no Colab</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            text-align: center;
+            padding: 50px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: auto;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Olá, Mundo!</h1>
+        <p>Este site foi criado dentro do Google Colab.</p>
+        <button onclick="alert('Funcionou!')">Clique aqui</button>
+    </div>
+</body>
+</html>
+from IPython.display import HTML, display
+
+with open("index.html", "r", encoding="utf-8") as f:
+    html_content = f.read()
+
+display(HTML(html_content))
+from flask import Flask
+from google.colab import output
+import threading
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return """
+    <html>
+        <head><title>Site Flask no Colab</title></head>
+        <body style="font-family: sans-serif; text-align: center; margin-top: 50px;">
+            <h1>Site rodando com Python + Flask</h1>
+            <p>Aberto diretamente pelo servidor do Google Colab.</p>
+        </body>
+    </html>
+    """
+
+# Roda o servidor em segundo plano na porta 5000
+threading.Thread(target=app.run, kwargs={"port": 5000, "use_reloader": False}).start()
+
+# Gera o link clicável para abrir o site em uma nova aba
+output.serve_kernel_port_as_window(5000)
